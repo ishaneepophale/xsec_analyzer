@@ -4,7 +4,7 @@
 #include "XSecAnalyzer/FiducialVolume.hh"
 
 #include "XSecAnalyzer/Selections/CC1mu2p0pi.hh"
-#include "XSecAnalyzer/Selections/EventCategoriesXp.hh"
+#include "XSecAnalyzer/Selections/EventCategoriesXp_1.hh"
 
 CC1mu2p0pi::CC1mu2p0pi() : SelectionBase( "CC1mu2p0pi" ) {
   CalcType = kOpt1;

@@ -3,7 +3,7 @@
 #include "XSecAnalyzer/Functions.hh"
 
 #include "XSecAnalyzer/Selections/CC1muNp0pi.hh"
-#include "XSecAnalyzer/Selections/EventCategoriesXp.hh"
+#include "XSecAnalyzer/Selections/EventCategoriesXp_1.hh"
 
 CC1muNp0pi::CC1muNp0pi() : SelectionBase( "CC1muNp0pi" ) {
   calc_type = kOpt1;

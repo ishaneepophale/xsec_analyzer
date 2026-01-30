@@ -65,11 +65,16 @@ namespace {
 
 void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::string SLICE_Config, std::string Univ_Output, std::string Plot_OutputDir) {
 
+std::cout <<"slice plots test 1 "<< std::endl;
+
   // Counter to ensure plots aren't overwritten
   uint FileNameCounter = 0;
   std::string Plot_Prefix = "SlicePlots";
   std::string Plot_Suffix = ".pdf";
   std::string PlotFileName = Plot_OutputDir + "/" + Plot_Prefix + Form("_%i",FileNameCounter) + Plot_Suffix;
+
+std::cout <<"slice plots test 2 "<< std::endl;
+
 
   std::cout << "\nRunning Slice_Plots with options:" << std::endl;
   std::cout << "\tFPM_Config: " << FPM_Config << std::endl;
@@ -79,6 +84,9 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
   std::cout << "\tPlot_OutputDir: " << Plot_OutputDir << std::endl;
   std::cout << "\t\tWith filename: " << PlotFileName << std::endl;
   std::cout << "\n" << std::endl;
+
+std::cout <<"slice plots test 3 "<< std::endl;
+
 
 /* Now always expects file properties file in input
 #ifdef USE_FAKE_DATA
@@ -106,6 +114,9 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
 
   auto& syst = *syst_ptr;
 
+std::cout <<"slice plots test 4 "<< std::endl;
+
+
   // Get access to the relevant histograms owned by the SystematicsCalculator
   // object. These contain the reco bin counts that we need to populate the
   // slices below.
@@ -130,17 +141,39 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
   // Add in the CV MC prediction
   reco_mc_plus_ext_hist->Add( syst.cv_universe().hist_reco_.get() );
 
+std::cout <<"slice plots test 5 "<< std::endl;
+
+
   // Keys are covariance matrix types, values are CovMatrix objects that
   // represent the corresponding matrices
+  //
+  std::cout<< " test 5a " << std::endl;
+
   auto* matrix_map_ptr = syst.get_covariances().release();
+
+std::cout<< " test 5b " <<std::endl;
+
+
   auto& matrix_map = *matrix_map_ptr;
 
+std::cout<< " test 5c " << std::endl;
+
+
   auto* sb_ptr = new SliceBinning( SLICE_Config );
+
+std::cout<< " test 5d " << std::endl;
+
   auto& sb = *sb_ptr;
 
-  for ( size_t sl_idx = 0u; sl_idx < sb.slices_.size(); ++sl_idx ) {
+std::cout<< " test 5e " << std::endl;
+
+
+   // for ( size_t sl_idx = 0u; sl_idx < sb.slices_.size(); ++sl_idx ) {       //changed here
+    for ( size_t sl_idx = 1u; sl_idx < 2u; ++sl_idx ) {
 
     const auto& slice = sb.slices_.at( sl_idx );
+
+std::cout <<" now it works here "<<std::endl;
 
     // We now have all of the reco bin space histograms that we need as input.
     // Use them to make new histograms in slice space.
@@ -168,12 +201,18 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
     const auto& sel_for_cat = syst.get_selection_for_categories();
     const auto& cat_map = sel_for_cat.category_map();
 
+//std::cout <<"slice plots test 6 "<< std::endl;
+
+
     // Go in reverse so that, if the signal is defined first in the map, it
     // ends up on top. Note that this index is one-based to match the ROOT
     // histograms
     int cat_bin_index = cat_map.size();
     for ( auto iter = cat_map.crbegin(); iter != cat_map.crend(); ++iter )
     {
+
+	std::cout <<"slice plots test 6 "<< std::endl;
+
       int cat = iter->first;
       int color = iter->second.second;
       TH1D* temp_mc_hist = category_hist->ProjectionY( "temp_mc_hist",
@@ -191,6 +230,9 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
 
       --cat_bin_index;
     }
+
+//std::cout <<"slice plots test 7 "<< std::endl;
+
 
     TCanvas* c1 = new TCanvas;
     slice_bnb->hist_->SetLineColor( kBlack );
@@ -216,6 +258,9 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
     c1->SaveAs(PlotFileName.c_str());
     FileNameCounter += 1;
 
+//std::cout <<"slice plots test 8 "<< std::endl;
+
+
     // Get the binning and axis labels for the current slice by cloning the
     // (empty) histogram owned by the Slice object
     TH1* slice_hist = dynamic_cast< TH1* >(
@@ -234,11 +279,17 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
     const std::vector< std::string > cov_mat_keys = { "PredTotal",
       "detVar_total", "flux", "reint", "xsec_total", "POT", "numTargets",
       "MCstats", "EXTstats", "BNBstats"
+//std::cout <<"slice plots test 7 "<< std::endl;
     };
+
+//std::cout <<"slice plots test 9 "<< std::endl;
+
 
     // Loop over the various systematic uncertainties
     int color = 0;
     for ( const auto& pair : matrix_map ) {
+
+	std::cout <<"slice plots test 8 "<< std::endl;
 
       const auto& key = pair.first;
       const auto& cov_matrix = pair.second;
@@ -252,6 +303,10 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
       // the "uncertainties on the uncertainties" to zero.
       // TODO: revisit this last bit, possibly assign bin errors here
       for ( const auto& bin_pair : slice.bin_map_ ) {
+
+	std::cout <<"slice plots test 9 "<< std::endl;
+
+
         int global_bin_idx = bin_pair.first;
         double y = slice_for_syst->hist_->GetBinContent( global_bin_idx );
         double err = slice_for_syst->hist_->GetBinError( global_bin_idx );
@@ -260,6 +315,9 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
         slice_for_syst->hist_->SetBinContent( global_bin_idx, frac );
         slice_for_syst->hist_->SetBinError( global_bin_idx, 0. );
       }
+
+//std::cout <<"slice plots test 10 "<< std::endl;
+
 
       // Check whether the current covariance matrix name is present in
       // the vector defined above this loop. If it isn't, don't bother to
@@ -277,7 +335,13 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
 
       slice_for_syst->hist_->SetLineColor( color );
       slice_for_syst->hist_->SetLineWidth( 3 );
+	std::cout <<"slice plots test 10 "<< std::endl;
+
+
     }
+
+//std::cout <<"slice plots test 11 "<< std::endl;
+
 
     TCanvas* c2 = new TCanvas;
     TLegend* lg2 = new TLegend( 0.7, 0.7, 0.9, 0.9 );
@@ -303,6 +367,9 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
 
       std::cout << name << " frac err in bin #1 = "
         << hist->GetBinContent( 1 )*100. << "%\n";
+
+	std::cout <<"slice plots test 11 "<< std::endl;
+
     }
 
     lg2->Draw( "same" );
@@ -318,12 +385,20 @@ void tutorial_slice_plots(std::string FPM_Config, std::string SYST_Config, std::
 
 }
 
+//std::cout <<"slice plots test 12 "<< std::endl;
+
+
 int main(int argc, char* argv[]) {
+
+std::cout <<"slice plots test 12 "<< std::endl;
   if ( argc != 6 ) {
     std::cout << "Usage: Slice_Plots FPM_CONFIG"
 	      << " SYST_Config SLICE_Config Univ_Output Plot_OutputDir\n";
     return 1;
   }
+
+std::cout <<"slice plots test 13 "<< std::endl;
+
 
   std::string list_file_name( argv[1] );
   std::string univmake_config_file_name( argv[2] );
@@ -337,4 +412,7 @@ int main(int argc, char* argv[]) {
 
   tutorial_slice_plots(FPM_Config, SYST_Config, SLICE_Config, Univ_Output, Plot_OutputDir);
   return 0;
+
+std::cout <<"slice plots test 14 "<< std::endl;
+
 }

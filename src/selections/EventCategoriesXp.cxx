@@ -5,7 +5,9 @@
 #include "XSecAnalyzer/Selections/EventCategoriesXp.hh"
 
 std::map< int, std::pair< std::string, int > > CC1muXp_MAP = {
-  { kUnknown, { "Unknown", kGray } },
+  
+
+  /*{ kUnknown, { "Unknown", kGray } },
   { kNuMuCC0p0pi_CCQE, { "CCmu0p0pi (CCQE)", kBlue - 2 } },
   { kNuMuCC0p0pi_CCMEC, { "CCmu0p0pi (CCMEC)", kBlue - 6 } },
   { kNuMuCC0p0pi_CCRES, { "CCmu0p0pi (CCRES)", kBlue - 9 } },
@@ -27,5 +29,48 @@ std::map< int, std::pair< std::string, int > > CC1muXp_MAP = {
   { kNuECC, { "#nu_{e} CC", kViolet } },
   { kNC, { "NC", kOrange } },
   { kOOFV, {"Out FV", kRed + 3 } },
-  { kOther, { "Other", kRed + 1 } }
+  { kOther, { "Other", kRed + 1 } }*/
+
+{ kNumuCC_sig, {"#nu_{#mu} CC (Signal)", kMagenta-9 } },
+
+{ kEXT, { "EXT", kGray + 2 } },
+
+{ kOOFV, {"Out FV", kSpring -2 } },
+
+// { kNCPi0, { "NC #pi^{0}", kCyan+2 } },
+
+ //{ kNCOther, { "NC", kYellow-7 } },
+
+// { kNueCCPi0, { "#nu_{e} CC #pi^{0}", kRed+1 } },
+
+ //{ kNueCCOther, {"#nu_{e} CC Other", kOrange-3 } },
+
+//{ kNumuCCPi0, { "#nu_{#mu} CC #pi^{0}", kBlue-2 } },
+
+{ kUnknown, { "Unknown", kBlack } },
+
+// { kOOFV, {"Out FV", kSpring -2 } },
+
+// { kNumuCCOther, { "#nu_{#mu} CC Other", kBlue-7 } },
+
+ { kNuECC, { "#nu_{e} CC ", kGreen+3 } },
+
+ { kNC, { "NC", kCyan-4 } },
+
+ { kOther, { "Other", kAzure+7 } }
+
+/*  { kNueCCOther, {"#nu_{e} CC Other", kOrange-3 } },
+  { kNumuCCPi0, { "#nu_{#mu} CC #pi^{0}", kBlue-2 } },
+  { kNumuCCOther, { "#nu_{#mu} CC Other", kBlue-7 } },
+  { kNueCCPi0, { "#nu_{e} CC #pi^{0}", kRed+1 } },
+  { kNuECC, { "#nu_{e} CC ", kGreen+3 } },
+  { kNCpi0, { "NC #pi^{0}", kCyan+2 } },
+
+ { kOther, { "Other", kAzure+7 } },
+
+  { kNC, { "NC", kCyan-4 } },
+  { kNCOther, { "NC", kYellow-7 } },
+  { kOOFV, {"Out FV", kSpring -2 } },
+  { kEXT, { "EXT", kGray + 2 } },
+  { kUnknown, { "Unknown", kBlack } }*/
 };

@@ -1,15 +1,29 @@
-# Format: file_name run file_type [triggers POT (for data only)]
+# file_name run file_type [triggers POT (for data only)]
+# Full beam-on data
+#/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_beam_on_run1_fhc.root 1 onBNB 5748692 2.192e+20
+# Fake data
+# Genie (Closure)
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/Run1_fhc_numi_genie_with_categories.root 1 onBNB 58432097 1.25378e+22
+# NuWro (FDS)
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_nuwro_overlay_run1_fhc.root 1 onBNB 5748692 6.65042e20
+#/Users/patrick/Documents/MicroBooNE/CrossSections/XSec_Analyzer/xsec-ntuples/xsec-ana-numi_nuwro_overlay_pion_ntuples_run1_fhc_nue_reweighted_fakeweights.root 1 onBNB #5748692 1.70906e+22
 # Beam-off data
-/exp/uboone/data/users/gardiner/fnal-retreat/xsec-ana-MCC9.10_Test_Samples_v10_04_07_03_Run4b_pandora_standalone_reco2_BNB_beam_off_reco2_ana_goodruns.root 4 extBNB 27868945 0
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_beam_off_run1_fhc.root 1 extBNB 4582248 0
+# Intrinsic nue MC samples
+#/Users/patrick/Documents/MicroBooNE/CrossSections/XSec_Analyzer/xsec-ntuples/xsec-ana-reweightedPPFX_numi_nue_overlay_pion_ntuples_run1_fhc_test_updated_map.root 1 nueMC
+# numu MC samples
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/Run1_fhc_numi_with_categories.root 1 numuMC
+# Dirt MC samples
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_dirt_run1_fhc_2.root 1 dirtMC
+# detVar MC samples
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_CV_slim.root 1 detVarCV
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_LYDown_slim.root 1 detVarLYdown
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_LYRayleigh_slim.root 1 detVarLYrayl
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_Recombination_slim.root 1 detVarRecomb2 
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_SCE_slim.root 1 detVarSCE
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_WireModThetaXZ_slim.root 1 detVarWMAngleXZ
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_WireModThetaYZ_slim.root 1 detVarWMAngleYZ
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_WireModX_slim.root 1 detVarWMX
+/home/lar/ipophale/Analysis/ccpi_xsec_numi/xsec_analyzer/numi_detvars_run1_fhc_WireModYZ_slim.root 1 detVarWMYZ
 #
-# Beam-on data
-/exp/uboone/data/users/gardiner/fnal-retreat/xsec-ana-MCC9.10_Test_Samples_v10_04_07_03_Run4b_pandora_standalone_reco2_BNB_beam_on_reco2_ana_goodruns.root 4 onBNB 9515547 3.92e19
 #
-# Dirt MC
-/exp/uboone/data/users/gardiner/fnal-retreat/xsec-ana-MCC9.10_Test_Samples_v10_04_07_04_Run4b_pandora_standalone_reco2_BNB_dirt_reco2_ana.root 4 dirtMC
-#
-# Intrinsic nue MC
-/exp/uboone/data/users/gardiner/fnal-retreat/xsec-ana-MCC9.10_Test_Samples_v10_04_07_04_Run4b_pandora_standalone_reco2_BNB_nue_overlay_reco2_ana.root 4 nueMC
-#
-# numu MC
-/exp/uboone/data/users/gardiner/fnal-retreat/xsec-ana-MCC9.10_Test_Samples_v10_04_07_04_Run4b_pandora_standalone_reco2_BNB_nu_overlay_reco2_ana.root 4 numuMC

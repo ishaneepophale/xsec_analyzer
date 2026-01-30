@@ -132,6 +132,23 @@ protected:
     return fv_reco_;
   }
 
+ inline void define_containment_FV( double XMin, double XMax, double YMin,
+    double YMax, double ZMin, double ZMax )
+  {
+    fv_containment_ = { XMin, XMax, YMin, YMax, ZMin, ZMax };
+    set_fv_containment_ = true;
+  }
+
+  inline FiducialVolume containment_FV() {
+    if ( !set_fv_containment_ ) {
+      std::cerr << "Reco Fiducial volume has not been defined"
+        << " for selection:" << selection_name_ << '\n';
+      throw;
+    }
+    return fv_containment_;
+  }
+
+
   virtual bool selection( AnalysisEvent* event ) = 0;
   virtual int categorize_event( AnalysisEvent* event ) = 0;
   virtual void compute_reco_observables( AnalysisEvent* event ) = 0;
@@ -163,8 +180,10 @@ private:
 
   FiducialVolume fv_true_;
   FiducialVolume fv_reco_;
+  FiducialVolume fv_containment_;
   bool set_fv_true_ = false;
   bool set_fv_reco_ = false;
+  bool set_fv_containment_ = false;
 
   int event_number_;
 

@@ -30,10 +30,12 @@ void SelectionBase::setup( TTree* out_tree, bool create_branches ) {
 void SelectionBase::apply_selection( AnalysisEvent* event ) {
   this->reset_base();
   this->reset();
-
+  std::cout<<" ----------------- " << std::endl;
   mc_signal_ = this->define_signal( event );
   selected_ = this->selection( event );
   event_category_ = this->categorize_event( event );
+ std::cout<< " mc_signal " << mc_signal_ << "selected_ " << selected_ <<std::endl; 
+std::cout<< "**************** " <<std::endl;
 
   this->compute_reco_observables( event );
 

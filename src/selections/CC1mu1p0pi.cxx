@@ -4,7 +4,7 @@
 #include "XSecAnalyzer/TreeUtils.hh"
 
 #include "XSecAnalyzer/Selections/CC1mu1p0pi.hh"
-#include "XSecAnalyzer/Selections/EventCategoriesXp.hh"
+#include "XSecAnalyzer/Selections/EventCategoriesXp_1.hh"
 
 CC1mu1p0pi::CC1mu1p0pi() : SelectionBase( "CC1mu1p0pi" ) {
   CalcType = kOpt1;

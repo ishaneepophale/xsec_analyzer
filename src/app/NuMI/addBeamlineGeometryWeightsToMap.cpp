@@ -42,7 +42,7 @@ int main(int argc, char *argv[]) {
     }
 
     // load beamline variation histograms for chosen horn current mode
-    TFile *beamlineVariationsFile = new TFile("src/app/NuMI/NuMI_Geometry_Weights_Histograms.root");
+    TFile *beamlineVariationsFile = new TFile("NuMI_Geometry_Weights_Histograms.root");
 
     if (!beamlineVariationsFile || beamlineVariationsFile->IsZombie()) {
         std::cerr << "Error: Could not open file 'NuMI_Geometry_Weights_Histograms.root'. Please check the file path and ensure the file exists." << std::endl;
