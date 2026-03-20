@@ -75,27 +75,27 @@ int CC1mu1piXp::categorize_event( AnalysisEvent* Event ) {
 
 
  // is this EXT only? can change name
-    int abs_mc_nu_pdg = std::abs( Event->mc_nu_pdg_ );
+   /* int abs_mc_nu_pdg = std::abs( Event->mc_nu_pdg_ );
     Event->is_mc_ = ( abs_mc_nu_pdg == ELECTRON_NEUTRINO ||
       abs_mc_nu_pdg == MUON_NEUTRINO || abs_mc_nu_pdg == TAU_NEUTRINO );
     if ( !Event->is_mc_ ) {
       return kEXT;
-    }
+    }*/
 
-  /*int abs_mc_nu_pdg = std::abs( Event->mc_nu_pdg_ );
+  int abs_mc_nu_pdg = std::abs( Event->mc_nu_pdg_ );
   Event->is_mc_ = ( abs_mc_nu_pdg == ELECTRON_NEUTRINO
     || abs_mc_nu_pdg == MUON_NEUTRINO || abs_mc_nu_pdg == TAU_NEUTRINO );
   if ( !Event->is_mc_ ) {
     return kUnknown;
-  }*/
+  }
 
  // We shouldn't ever get here, but return "unknown" just in case
    // std::cout << "Warning: Unknown event! Check the categorization logic." << std::endl;
    // return kUnknown;
 
-std::cout<<"This is fine 1" <<std::endl;
+//std::cout<<"This is fine 1" <<std::endl;
 
-  bool MCVertexInFV = point_inside_FV( this->true_FV(),
+ bool MCVertexInFV = point_inside_FV( this->true_FV(),
     Event->mc_nu_vx_, Event->mc_nu_vy_, Event->mc_nu_vz_ );
   if ( !MCVertexInFV ) {
     return kOOFV;
@@ -115,17 +115,17 @@ if ( std::abs(Event->mc_nu_pdg_) == ELECTRON_NEUTRINO ) {
         //else return kNueCCOther;
     }
 
-bool Is_CC1mu1piXp_event = sig_ccnc_ && sig_is_numu_ && sig_one_muon_above_thresh_ && sig_one_charged_pion_
-&& sig_no_pions_  && sig_no_kaons_ && TrueCandidateMuonP.Mag() > 0.1 && TrueCandidatePionP.Mag() >0.1;
+bool Is_CC1mu1piXp_event = sig_ccnc_ && sig_is_numu_ && sig_one_muon_above_thresh_;//&& sig_one_charged_pion_
+//&& sig_no_pions_  && sig_no_kaons_ && TrueCandidateMuonP.Mag() > 0.1 && TrueCandidatePionP.Mag() >0.1;
 
-//if (std::abs(Event->mc_nu_pdg_) == MUON_NEUTRINO) {
+if (std::abs(Event->mc_nu_pdg_) == MUON_NEUTRINO) {
         // signal events
         if ( Is_CC1mu1piXp_event) return kNumuCC_sig;
         // non-signal nues
         //else return kNumuCCOther;
    
-
-bool isNC = ( Event->mc_nu_ccnc_ == NEUTRAL_CURRENT );
+}
+//bool isNC = ( Event->mc_nu_ccnc_ == NEUTRAL_CURRENT );
   // DB Currently only one NC category is supported so test first.
   // Will likely want to change this in the future
  // if (isNC) return kNC;
@@ -133,10 +133,10 @@ bool isNC = ( Event->mc_nu_ccnc_ == NEUTRAL_CURRENT );
   //if ( Event->mc_nu_pdg_ == ELECTRON_NEUTRINO ) {
    // return kNuECC;
   //}
-  if ( !(Event->mc_nu_pdg_ == MUON_NEUTRINO) ) {
+ /* if ( !(Event->mc_nu_pdg_ == MUON_NEUTRINO) ) {
     return kOther;
-  }
- std::cout << "Warning: Unknown event! Check the categorization logic." << std::endl;
+  }*/
+ //std::cout << "Warning: Unknown event! Check the categorization logic." << std::endl;
    return kUnknown;
 
 
@@ -195,18 +195,45 @@ else if (!sig_no_pions_) {
   //bool Is_CC1mu1piXp_Event = (sig_mc_n_threshold_proton >= 1)
     //&& sig_has_a_pion_ && sig_one_muon_above_thresh_ && sig_no_heavy_mesons_;
 //what interaction type to use here? There is nO res with 1pi
-std::cout<<"This is fine 2"<< std::endl;
+//std::cout<<"This is fine 2"<< std::endl;
 }//categorise event loop
 
 void CC1mu1piXp::compute_reco_observables( AnalysisEvent* Event ) {
+
+if(CandidateMuonIndex != -1){
+
+
+candidate_muon_mom_mcs = Event->track_mcs_mom_mu_->at(CandidateMuonIndex);
+
+}
+
 }
 
 void CC1mu1piXp::compute_true_observables( AnalysisEvent* Event ) {
+
+if(truemuonindex != -1){
+
+double CandidateMuonPx = Event->mc_nu_daughter_px_->at(truemuonindex);
+double CandidateMuonPy = Event->mc_nu_daughter_py_->at(truemuonindex);
+double CandidateMuonPz = Event->mc_nu_daughter_pz_->at(truemuonindex);
+
+
+//double CandidateMuonPx = Event->pfp_true_px_->at(truemuonindex);
+
+//double CandidateMuonPy = Event->pfp_true_py_->at(truemuonindex);
+//double CandidateMuonPz = Event->pfp_true_pz_->at(truemuonindex);
+TVector3 BackTrackCandidateMuonP(CandidateMuonPx, CandidateMuonPy, CandidateMuonPz );
+candidate_muon_mom_true = BackTrackCandidateMuonP.Mag();
+
+}
+
 }
 
 bool CC1mu1piXp::define_signal( AnalysisEvent* Event ) {
 
 //TMVA stuff
+
+std::cout << "Signal called\n";
 
 
 
@@ -223,7 +250,7 @@ std::cout<<"Signal is being called" <<std::endl;
   //TVector3 TrueCandidateMuonP;
   //TVector3 TrueCandidatePionP;
 
-std::cout<<"This is fine 3"<<std::endl;
+//std::cout<<"This is fine 3"<<std::endl;
 
   for ( size_t p = 0u; p < Event->mc_nu_daughter_pdg_->size(); ++p ) {
     int pdg = Event->mc_nu_daughter_pdg_->at( p );
@@ -234,6 +261,8 @@ std::cout<<"This is fine 3"<<std::endl;
     double CandidateTrueMuonPz = Event->mc_nu_daughter_pz_->at(p);
    // TVector3 TrueCandidateMuonP;//(CandidateTrueMuonPx, CandidateTrueMuonPy, CandidateTrueMuonPz );
 
+   std::cout<<"	Signal A "<< std::endl;
+
     double CandidateTruePionPx = Event->mc_nu_daughter_px_->at(p);
     double CandidateTruePionPy = Event->mc_nu_daughter_py_->at(p);
     double CandidateTruePionPz = Event->mc_nu_daughter_pz_->at(p);
@@ -243,17 +272,21 @@ std::cout<<"This is fine 3"<<std::endl;
      double mc_pion_momentum = -999.9;
      //TVector3 mc_muon_mom;
      //TVector3 mc_pion_mom;
+ std::cout<<" Signal B "<< std::endl;
 
 
     double ParticleMomentum = MCParticle.Mag();
-std::cout<<"This is fine 4" <<std::endl;
+//std::cout<<"This is fine 4" <<std::endl;
 
     if ( std::abs(pdg) == MUON && ParticleMomentum > 0.0 ) {
+
+ std::cout<<" Signal C "<< std::endl;
+
       sig_mc_n_threshold_muon++;
       truemuonindex = p;
       //TrueCandidateMuonP.SetXYZ(CandidateTrueMuonPx, CandidateTrueMuonPy, CandidateTrueMuonPz );
       TrueCandidateMuonP.SetXYZ(Event->mc_nu_daughter_px_->at(p),Event->mc_nu_daughter_py_->at(p),Event->mc_nu_daughter_pz_->at(p));
-
+std::cout<<"True Candidate Muon " << TrueCandidateMuonP.Mag() << std::endl;
 
     }
     else if ( pdg == PROTON && ParticleMomentum >= 0.0 ) {
@@ -282,14 +315,15 @@ std::cout<<"This is fine 4" <<std::endl;
 //    if((sig_mc_n_threshold_muon ==1) && ( sig_mc_n_threshold_pionpm == 1)){
 //	true_mu_pi_opening_angle = TrueCandidateMuonP.Angle(TrueCandidatePionP);
   //  }
+ std::cout<<" Signal D "<< std::endl;
 
 
   }
 
-    if((sig_mc_n_threshold_muon ==1) && ( sig_mc_n_threshold_pionpm == 1)){
+  //  if((sig_mc_n_threshold_muon ==1) && ( sig_mc_n_threshold_pionpm == 1)){
 
-        true_mu_pi_opening_angle = TrueCandidateMuonP.Angle(TrueCandidatePionP);
-    }
+//        true_mu_pi_opening_angle = TrueCandidateMuonP.Angle(TrueCandidatePionP);
+ //   }
 	
 	 
 // ===========================================================
@@ -300,7 +334,10 @@ std::cout<<"This is fine 4" <<std::endl;
 
   sig_recovertex_in_fv_ = point_inside_FV( this->reco_FV(), Event->nu_vx_,
     Event->nu_vy_, Event->nu_vz_ );
-std::cout<<"This is fine 5" << std::endl;
+//std::cout<<"This is fine 5" << std::endl;
+//
+ std::cout<<" Signal E "<< std::endl;
+
 
   sig_ccnc_= ( Event->mc_nu_ccnc_ == CHARGED_CURRENT );
   sig_is_numu_ = (std::abs( Event->mc_nu_pdg_) == MUON_NEUTRINO );
@@ -315,18 +352,32 @@ std::cout<<"This is fine 5" << std::endl;
 
 // ====================
   // Is the event signal?
+  //
+  std::cout<<" Signal F "<< std::endl;
+
 
   bool isSignal =  sig_truevertex_in_fv_  && sig_ccnc_ 
-    && sig_is_numu_ && sig_one_muon_above_thresh_ && sig_one_charged_pion_
-      && sig_no_pions_  && sig_no_kaons_ && TrueCandidateMuonP.Mag() > 0.1 && TrueCandidatePionP.Mag() >0.1; //sig_no_heavy_mesons_; //&& sig_one_proton_above_thresh_
+    && sig_is_numu_ && sig_one_muon_above_thresh_; //&& sig_one_charged_pion_
+      //&& sig_no_pions_  && sig_no_kaons_ && TrueCandidateMuonP.Mag() > 0.1 && TrueCandidatePionP.Mag() >0.1; //sig_no_heavy_mesons_; //&& sig_one_proton_above_thresh_
      // && sig_mc_n_threshold_pionpm
 
      //
     // std::cout<<"Exiting signal here" <<std::endl;
+if(isSignal){
 
+    if(sig_truevertex_in_fv_) sig_truevertex_fv++;
+    if(sig_ccnc_)             sig_ccnc++;
+    if(sig_is_numu_)          sig_numu++;
+    if(sig_one_muon_above_thresh_) sig_one_muon++;
+
+}
 
   return isSignal; 
    //return true;
+ std::cout<<" Signal G "<< std::endl;
+
+
+
 
 }
 
@@ -335,7 +386,12 @@ std::cout<<"This is fine 5" << std::endl;
 
 bool CC1mu1piXp::selection( AnalysisEvent* Event) {
 
-std::cout<< "This is fine 6" << std::endl;
+std::cout << "Selection called\n";
+
+ std::cout<<" Selection A "<< std::endl;
+
+
+//std::cout<< "This is fine 6" << std::endl;
 
   // Requirement for exactly one neutrino slice
   if (Event->nslice_ == 1) sel_nslice_eq_1_ = true;
@@ -347,6 +403,9 @@ std::cout<< "This is fine 6" << std::endl;
   int reco_shower_count = 0;
   int reco_track_count = 0;
   std::vector<int> CandidateIndex;
+
+ std::cout<<" Selection B "<< std::endl;
+
 
   for ( int p = 0; p < Event->num_pf_particles_; ++p ) {
     // Only check direct neutrino daughters (generation == 2)
@@ -363,6 +422,9 @@ std::cout<< "This is fine 6" << std::endl;
 
   } 
 
+ std::cout<<" Selection C "<< std::endl;
+
+
   if (reco_shower_count == 0) sel_nshower_eq_0_ = true;
   if (reco_track_count > 2) sel_ntrack_gt_2_ = true; //CHANGED HERE
 
@@ -378,11 +440,14 @@ std::cout<< "This is fine 6" << std::endl;
 // std::cout<<"CandidateMuonIndex1 is  "<< CandidateMuonIndex << std::endl;
 
  
- std::cout<<"This is fine 7" << std::endl;
+ //std::cout<<"This is fine 7" << std::endl;
 
   TVector3 reco_primary_vtx(Event->nu_vx_,Event->nu_vy_,Event->nu_vz_);
 
   if (sel_ntrack_gt_2_) {
+
+ std::cout<<" Selection D "<< std::endl;
+
 
     for (size_t i_pfp = 0; i_pfp < Event->track_length_->size(); i_pfp++) {
 
@@ -412,7 +477,7 @@ std::cout<< "This is fine 6" << std::endl;
 
 
 	if((Event->track_llr_pid_score_->at(i_pfp) > 0.2) && ( Event->track_length_->at(i_pfp) > 10) 
-	    && ( Event->pfp_track_score_->at(i_pfp) > 0.8) && (nu_to_track_dist_ia.Mag() <= 4)&&  (tmvaOutput_mip >= -0.1) ){
+	    && ( Event->pfp_track_score_->at(i_pfp) > 0.8) && (nu_to_track_dist_ia.Mag() <= 4)){//&&  (tmvaOutput_mip >= -0.1) ){
 	//	if ( Event->pfp_reco_pdg_->at(i_pfp) == MUON ) {
       			sel_muoncandidate_tracklike_ = true;
     			//}
@@ -424,39 +489,47 @@ std::cout<< "This is fine 6" << std::endl;
 		}
 		// std::cout<<"CandidateMuonIndex4 is "<< CandidateMuonIndex << std::endl;
 
-		else if( (Event->track_length_->at(i_pfp) > Event->track_length_->at(CandidateMuonIndex))){
-		  CandidateMuonIndex = i_pfp;
-		}
+		//else if( (Event->track_length_->at(i_pfp) > Event->track_length_->at(CandidateMuonIndex))){
+		 // CandidateMuonIndex = i_pfp;
+		//}
 	} 
 	//std::cout<<"CandidateMuonIndex5 is "<< CandidateMuonIndex <<std::endl;
  }
  }
 
- 
+if(sel_muoncandidate_tracklike_) {
+    muon_candidate_counter++;
+}
+
+  std::cout<<" Selection E "<< std::endl;
+
 
  //std::cout<<"CandidateMuonIndex is "<< CandidateMuonIndex << std::endl;
 
- std::cout<<"This is fine 8" << std::endl;
+ //std::cout<<"This is fine 8" << std::endl;
  //
 
 
 if(CandidateMuonIndex != -1){
 
 //std::cout<<"CandidateMuonIndex is "<< CandidateMuonIndex << std::endl;
-std::cout<<"This is 8.1 "<< std::endl;
+//std::cout<<"This is 8.1 "<< std::endl;
 
 muon_in_gap = ((Event->pfp_hitsU_->at(CandidateMuonIndex)>=1) && (Event->pfp_hitsV_->at(CandidateMuonIndex)>=1)&& (Event->pfp_hitsY_->at(CandidateMuonIndex)>=1));
 
-std::cout<<"This is muon in gap "<< muon_in_gap <<std::endl;
+//std::cout<<"This is muon in gap "<< muon_in_gap <<std::endl;
 //muon momentum calc
+//
+ std::cout<<" Selection F "<< std::endl;
 
-candidate_muon_mom_mcs = Event->track_mcs_mom_mu_->at(CandidateMuonIndex); //GeV
 
-std::cout<<"This is 8.2 "<< std::endl;
+//candidate_muon_mom_mcs = Event->track_mcs_mom_mu_->at(CandidateMuonIndex); //GeV
 
-std::cout<<"This is muon index "<< CandidateMuonIndex <<std::endl;
+//std::cout<<"This is 8.2 "<< std::endl;
 
-std::cout<<"This is the size "<< Event->track_mcs_mom_mu_->size() <<std::endl;
+//std::cout<<"This is muon index "<< CandidateMuonIndex <<std::endl;
+
+//std::cout<<"This is the size "<< Event->track_mcs_mom_mu_->size() <<std::endl;
 
 /*if (CandidateMuonIndex >= 0 &&
     CandidateMuonIndex < Event->track_mcs_mom_mu_->size()) {
@@ -471,35 +544,38 @@ else {
 
 /*double CandidateMuonPx = Event->pfp_true_px_->at(CandidateMuonIndex);
 
-std::cout<<
 double CandidateMuonPy = Event->pfp_true_py_->at(CandidateMuonIndex);
 double CandidateMuonPz = Event->pfp_true_pz_->at(CandidateMuonIndex);
 TVector3 BackTrackCandidateMuonP(CandidateMuonPx, CandidateMuonPy, CandidateMuonPz );
 candidate_muon_mom_true = BackTrackCandidateMuonP.Mag(); // GeV
 */
-std::cout<<"This is 8.3 "<< std::endl;
+//std::cout<<"This is 8.3 "<< std::endl;
 // For contained muons
 //
  double MuonTrackEndX = Event->track_endx_->at(CandidateMuonIndex);
  double MuonTrackEndY = Event->track_endy_->at(CandidateMuonIndex);
  double MuonTrackEndZ = Event->track_endz_->at(CandidateMuonIndex);
 
-std::cout<<"This is 8.4 "<< std::endl;
+//std::cout<<"This is 8.4 "<< std::endl;
 
  CandidateMuonTrackEndContainment = point_inside_FV( this->containment_FV(),
         MuonTrackEndX, MuonTrackEndY, MuonTrackEndZ );
 
  if(CandidateMuonTrackEndContainment){
 
-std::cout<<"This is 8.5 "<<std::endl;
+//std::cout<<"This is 8.5 "<<std::endl;
 
 candidate_muon_mom_range = Event->track_range_mom_mu_->at(CandidateMuonIndex); 
 
 }
 
-std::cout<<"This is 8.6 "<< std::endl;
+//std::cout<<"This is 8.6 "<< std::endl;I
+//
+ std::cout<<" Selection G "<< std::endl;
+
 
 }
+
 
 else return false; 
 
@@ -509,7 +585,7 @@ else return false;
 
 for (size_t i_pfp_2 = 0; i_pfp_2 < Event->track_length_->size(); i_pfp_2++) {
 
- std::cout<<"This is fine 9" << std::endl;
+ //std::cout<<"This is fine 9" << std::endl;
 
 
         TVector3 track_start_ib (Event->track_startx_->at(i_pfp_2),Event->track_starty_->at(i_pfp_2),Event->track_startz_->at(i_pfp_2));
@@ -585,7 +661,7 @@ for (size_t i_pfp_2 = 0; i_pfp_2 < Event->track_length_->size(); i_pfp_2++) {
 }
 
 
- std::cout<<"This is fine 9" << std::endl;
+// std::cout<<"This is fine 9" << std::endl;
 
 if(CandidatePionIndex != -1){
 
@@ -631,8 +707,8 @@ else{
 }
 }//for i
 
-std::cout<<"This is the number of nonprotons " <<nonproton <<std::endl;
-std::cout<<"This is the number of primary tracks "<<nPrimaryTracks <<std::endl;
+//std::cout<<"This is the number of nonprotons " <<nonproton <<std::endl;
+//std::cout<<"This is the number of primary tracks "<<nPrimaryTracks <<std::endl;
 
 if(nPrimaryShowers == 1){
 
@@ -683,18 +759,50 @@ else if (nPrimaryShowers == 0)  shower_cut = true ;
  sel_MCVertexInFV = point_inside_FV( this->true_FV(),
   Event->mc_nu_vx_, Event->mc_nu_vy_, Event->mc_nu_vz_ );
 
+ std::cout<<" Selection H "<< std::endl;
 
-  // ========================================
+
+  // =====/===================================
   // Containment check on the muon and proton
   //
-  bool Passed = sel_nuvertex_contained_ && sel_topo_cut_passed_  && sel_muoncandidate_tracklike_ && sel_pion_contained && muon_in_gap && pion_in_gap 
-  && shower_cut && opening_angle_cut&& (nonproton < 4 && nPrimaryTracks <5); //&& sel_nuvertex_contained_ ;//&& sel_MCVertexInFV && sel_nslice_eq_1_ && sel_nuvertex_contained_ && sel_topo_cut_passed_ && sel_muoncandidate_tracklike_&& muon_in_gap && sel_pion_contained  && pion_in_gap && shower_cut && opening_angle_cut && (nonproton < 4 && nPrimaryTracks <5);
+  bool Passed = sel_nuvertex_contained_ && sel_topo_cut_passed_  && sel_muoncandidate_tracklike_ ;// && sel_pion_contained && muon_in_gap && pion_in_gap 
+//  && shower_cut && opening_angle_cut&& (nonproton < 4 && nPrimaryTracks <5); //&& sel_nuvertex_contained_ ;//&& sel_MCVertexInFV && sel_nslice_eq_1_ && sel_nuvertex_contained_ && sel_topo_cut_passed_ && sel_muoncandidate_tracklike_&& muon_in_gap && sel_pion_contained  && pion_in_gap && shower_cut && opening_angle_cut && (nonproton < 4 && nPrimaryTracks <5);
 
   // std::cout<<"This is Passed " << Passed <<std::endl;
   //
   //std::cout<<"Exiting selection" <<std::endl;
+  //
+  //
+  if (Passed) {
+    std::cout << "PASSED\n";
+} else {
+    std::cout << "FAILED: "
+              << sel_nuvertex_contained_ << " "
+              << sel_topo_cut_passed_ << " "
+              << sel_muoncandidate_tracklike_ << " "
+          /*    << sel_pion_contained << " "
+              << muon_in_gap << " "
+              << pion_in_gap << " "
+              << shower_cut << " "
+              << opening_angle_cut << " "
+              << (nonproton < 4 && nPrimaryTracks < 5)
+	*/
+              << std::endl;
+}
 
+std::cout << sel_nuvertex_contained_ << " "
+          << sel_topo_cut_passed_ << " "
+          << sel_muoncandidate_tracklike_ << " "
+           << std::endl;
 
+std::cout<< "Fid vol counter " << sig_truevertex_fv << std::endl;
+std::cout<< "sig ccnc counter " << sig_ccnc << std::endl;
+std::cout<< "sig numu counter " << sig_numu << std::endl;
+std::cout<< "Sig one muon  counter " << sig_one_muon << std::endl;
+
+std::cout<< " muon candidate counter from selection " <<  muon_candidate_counter << std::endl;
+
+std::cout<<"Passed the variable " << Passed <<std::endl;
    return Passed;
   // return false;
 
@@ -702,6 +810,7 @@ else if (nPrimaryShowers == 0)  shower_cut = true ;
 
 
 // std::cout<<"Exiting selection" <<std::endl; 
+ std::cout<<" Selection I "<< std::endl;
 
  }//selection
 
@@ -767,8 +876,8 @@ void CC1mu1piXp::reset() {
   sig_mc_n_kaons = BOGUS_INDEX;
   sel_muoncandidate_tracklike_ = false;
   sel_pioncandidate_tracklike_ = false;
-  CandidateMuonIndex = BOGUS_INDEX;
-  CandidatePionIndex = BOGUS_INDEX;
+  //CandidateMuonIndex = BOGUS_INDEX;
+  //CandidatePionIndex = BOGUS_INDEX;
   pion_number = 0;
   sel_pion_contained = false;
   muon_in_gap = false;
@@ -789,11 +898,16 @@ void CC1mu1piXp::reset() {
   candidate_muon_mom_mcs = 0.0;
   candidate_muon_mom_true = 0.0;
   candidate_muon_mom_range = 0.0;
+  truemuonindex = -1;
   CandidateMuonTrackEndContainment = false;
   CandidateMuonIndex= -1;
   CandidatePionIndex = -1;
   TrueCandidateMuonP.SetXYZ(-1.0,-1.1,-1.0);
- TrueCandidatePionP.SetXYZ(-1.0,-1.1,-1.0);
+  TrueCandidatePionP.SetXYZ(-1.0,-1.1,-1.0);
+ // sig_truevertex_fv = 0;
+ // sig_ccnc = 0;
+ // sig_numu = 0;
+ // sig_one_muon = 0;
 
 }
 

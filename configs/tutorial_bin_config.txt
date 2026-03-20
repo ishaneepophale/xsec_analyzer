@@ -1,7 +1,7 @@
 tutorial_CC1mu1piXp_1D
 stv_tree
 CC1mu1piXp
-26
+27
 0 0 "CC1mu1piXp_MC_Signal && CC1mu1piXp_candidate_muon_mom_true >= 0.100 && CC1mu1piXp_candidate_muon_mom_true < 0.175"
 0 0 "CC1mu1piXp_MC_Signal && CC1mu1piXp_candidate_muon_mom_true >= 0.175 && CC1mu1piXp_candidate_muon_mom_true < 0.200"
 0 0 "CC1mu1piXp_MC_Signal && CC1mu1piXp_candidate_muon_mom_true >= 0.200 && CC1mu1piXp_candidate_muon_mom_true < 0.225"
@@ -28,6 +28,7 @@ CC1mu1piXp
 0 0 "CC1mu1piXp_MC_Signal && CC1mu1piXp_candidate_muon_mom_true >= 0.950 && CC1mu1piXp_candidate_muon_mom_true < 1.000"
 0 0 "CC1mu1piXp_MC_Signal && CC1mu1piXp_candidate_muon_mom_true >= 1.000 && CC1mu1piXp_candidate_muon_mom_true < 1.100"
 0 0 "CC1mu1piXp_MC_Signal && CC1mu1piXp_candidate_muon_mom_true >= 1.100 && CC1mu1piXp_candidate_muon_mom_true < 1.200"
+1 -1 "!CC1mu1piXp_MC_Signal"
 26
 0 0 "CC1mu1piXp_Selected && CC1mu1piXp_candidate_muon_mom_mcs >= 0.100 && CC1mu1piXp_candidate_muon_mom_mcs < 0.175"
 0 0 "CC1mu1piXp_Selected && CC1mu1piXp_candidate_muon_mom_mcs >= 0.175 && CC1mu1piXp_candidate_muon_mom_mcs < 0.200"
